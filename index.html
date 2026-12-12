@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Ujian Online Demo – TKJ</title>
+<meta name="claude:search" content="Halaman demo ujian online berbahasa Indonesia dengan tampilan mirip situs donasi. Peserta mengisi nama, mengerjakan soal pilihan ganda dengan timer, dan jika keluar tab atau layar penuh terdeteksi akan diberi peringatan lalu diblokir. Mirip aplikasi CBT sekolah.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f7f6;--card:#fff;--tx:#1d2b2a;--mut:#6b7f7d;--pri:#0aa68d;--pri2:#078a75;--acc:#ff7a3d;--bad:#e5484d;--bd:#e1ebe9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a19;--card:#172423;--tx:#e8f2f0;--mut:#93a8a5;--bd:#243635;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a19;--card:#172423;--tx:#e8f2f0;--mut:#93a8a5;--bd:#243635;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-user-select:none;user-select:none}
+.wrap{max-width:480px;margin:0 auto;padding:0 0 110px}
+.hero{background:linear-gradient(135deg,var(--pri),#1fc8a8);color:#fff;padding:28px 20px 70px;border-radius:0 0 28px 28px}
+.hero small{opacity:.85;letter-spacing:.08em;font-weight:600}
+.hero h1{margin:6px 0 4px;font-size:24px;line-height:1.25}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;margin:0 16px 14px;box-shadow:0 6px 18px rgba(10,80,70,.08)}
+.pull{margin-top:-48px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bar{height:10px;background:var(--bd);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pri),var(--acc));border-radius:99px;transition:width .3s}
+.mut{color:var(--mut);font-size:14px}
+.chip{display:inline-block;background:rgba(10,166,141,.12);color:var(--pri2);padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600}
+input{width:100%;padding:14px;border:1.5px solid var(--bd);border-radius:12px;font-size:16px;background:var(--bg);color:var(--tx);margin:6px 0 12px;-webkit-user-select:text;user-select:text}
+input:focus{outline:2px solid var(--pri);border-color:var(--pri)}
+label{font-weight:600;font-size:14px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:700;color:#fff;background:var(--acc);cursor:pointer;box-shadow:0 6px 14px rgba(255,122,61,.35)}
+.btn:disabled{opacity:.5}.btn.g{background:var(--pri);box-shadow:0 6px 14px rgba(10,166,141,.3)}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:14px;margin-top:10px;border:1.5px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx);font-size:16px;cursor:pointer}
+.opt b{display:grid;place-items:center;min-width:30px;height:30px;border-radius:50%;background:var(--bg);color:var(--mut)}
+.opt.on{border-color:var(--pri);background:rgba(10,166,141,.1)}.opt.on b{background:var(--pri);color:#fff}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;max-width:480px;margin:0 auto}
+.sticky .btn{padding:13px}.sticky .btn.sec{background:var(--bg);color:var(--tx);box-shadow:none;border:1.5px solid var(--bd);flex:.6}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:18px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.nav span{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--bg);font-size:14px;font-weight:600;border:1px solid var(--bd)}
+.nav .d{background:var(--pri);color:#fff;border-color:var(--pri)}.nav .c{outline:2px solid var(--acc)}
+.warn{background:rgba(255,122,61,.12);border-color:var(--acc);color:var(--tx)}
+.hide{display:none!important}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(10,20,19,.92);display:grid;place-items:center;padding:20px}
+.ov .card{margin:0;max-width:380px;text-align:center}
+.big{font-size:54px;line-height:1}
+.score{font-size:56px;font-weight:800;color:var(--pri)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero"><small>UJIAN ONLINE · DEMO</small><h1>Ujian Akhir Semester TKJ</h1><div style="opacity:.9">Mata pelajaran: Jaringan Dasar</div></div>
+
+  <!-- LOGIN -->
+  <section id="vLogin" class="card pull">
+    <span class="chip">Peserta</span>
+    <h3 style="margin:10px 0 4px">Mulai ujian</h3>
+    <p class="mut" style="margin-top:0">Pastikan baterai cukup dan koneksi stabil. Selama ujian, jangan pindah tab atau keluar dari layar penuh.</p>
+    <label for="nama">Nama lengkap</label><input id="nama" placeholder="Contoh: Budi Santoso" autocomplete="off">
+    <label for="kelas">Kelas</label><input id="kelas" placeholder="Contoh: XII TKJ 1" autocomplete="off">
+    <div class="card warn" style="margin:0 0 14px;padding:12px;font-size:14px">⚠️ Jika keluar dari halaman ujian lebih dari <b>3 kali</b>, akun kamu akan <b>diblokir</b>.</div>
+    <button class="btn" id="mulai">Mulai Ujian Sekarang</button>
+  </section>
+
+  <!-- UJIAN -->
+  <div id="vExam" class="hide">
+    <section class="card pull">
+      <div class="row"><span class="chip" id="who">–</span><span class="timer" id="tm">30:00</span></div>
+      <div class="bar"><i id="pg"></i></div>
+      <div class="row mut"><span id="pgt">Terjawab 0 dari 0</span><span id="vio">Pelanggaran: 0/3</span></div>
+    </section>
+    <section class="card">
+      <span class="chip" id="qno">Soal 1</span>
+      <h3 id="qt" style="margin:10px 0 4px;line-height:1.4"></h3>
+      <div id="opts"></div>
+    </section>
+    <section class="card"><div class="mut">Navigasi soal</div><div class="nav" id="nav"></div></section>
+    <div class="sticky"><button class="btn sec" id="prev">‹ Kembali</button><button class="btn g" id="next">Lanjut ›</button></div>
+  </div>
+
+  <!-- HASIL -->
+  <section id="vDone" class="card pull hide" style="text-align:center">
+    <div class="big">🎉</div><h3>Ujian selesai</h3>
+    <div class="mut" id="dn"></div><div class="score" id="sc">0</div>
+    <p class="mut" id="sd"></p>
+    <button class="btn g" onclick="location.reload()">Ulangi demo</button>
+  </section>
+</div>
+
+<!-- PERINGATAN -->
+<div id="ovW" class="ov hide"><div class="card warn"><div class="big">⚠️</div><h3 id="wT">Peringatan</h3><p id="wP"></p><button class="btn" id="wOk">Saya mengerti, lanjutkan</button></div></div>
+<!-- BLOKIR -->
+<div id="ovB" class="ov hide"><div class="card"><div class="big">🚫</div><h3 style="color:var(--bad)">Akun diblokir</h3><p class="mut">Kamu terdeteksi keluar dari halaman ujian lebih dari 3 kali. Minta kode buka blokir ke pengawas.</p><input id="kode" placeholder="Kode pengawas"><button class="btn g" id="buka">Buka blokir</button><p class="mut" style="font-size:12px">Demo: kode = <b>PENGAWAS</b></p></div></div>
+
+<script>
+var SOAL=[
+{q:"Perangkat yang menghubungkan beberapa komputer dalam satu jaringan LAN dan bekerja pada layer 2 adalah…",o:["Hub","Switch","Repeater","Modem"],a:1},
+{q:"Berapa jumlah bit pada sebuah alamat IPv4?",o:["16 bit","32 bit","64 bit","128 bit"],a:1},
+{q:"Kabel UTP yang kedua ujungnya memakai susunan warna sama disebut kabel…",o:["Crossover","Rollover","Straight","Fiber"],a:2},
+{q:"Protokol yang memberikan alamat IP otomatis ke klien adalah…",o:["DNS","DHCP","FTP","SMTP"],a:1},
+{q:"Port default untuk layanan HTTPS adalah…",o:["80","21","443","25"],a:2}
+];
+var MAX=3,DUR=30*60,S={i:0,ans:[],vio:0,left:DUR,on:false,nama:"",kelas:"",t:null,lock:0};
+var $=function(i){return document.getElementById(i)};
+function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function ld(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function show(id,on){$(id).classList.toggle("hide",!on)}
+
+function render(){
+  var s=SOAL[S.i];
+  $("qno").textContent="Soal "+(S.i+1)+" dari "+SOAL.length;
+  $("qt").textContent=s.q;
+  var h="";s.o.forEach(function(t,k){h+='<button class="opt'+(S.ans[S.i]===k?' on':'')+'" data-k="'+k+'"><b>'+"ABCD"[k]+'</b><span></span></button>'});
+  $("opts").innerHTML=h;
+  [].forEach.call($("opts").children,function(b,k){b.querySelector("span").textContent=s.o[k];b.onclick=function(){S.ans[S.i]=k;render()}});
+  var n="",c=0;SOAL.forEach(function(_,k){var d=S.ans[k]!==undefined;if(d)c++;n+='<span class="'+(d?'d ':'')+(k===S.i?'c':'')+'">'+(k+1)+'</span>'});
+  $("nav").innerHTML=n;
+  [].forEach.call($("nav").children,function(e,k){e.onclick=function(){S.i=k;render()}});
+  $("pg").style.width=(c/SOAL.length*100)+"%";
+  $("pgt").textContent="Terjawab "+c+" dari "+SOAL.length;
+  $("prev").style.visibility=S.i?"visible":"hidden";
+  $("next").textContent=S.i===SOAL.length-1?"Selesai ✓":"Lanjut ›";
+}
+function tick(){
+  var m=Math.floor(S.left/60),s=S.left%60;
+  $("tm").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+  $("tm").style.color=S.left<300?"var(--bad)":"";
+}
+function start(){
+  S.nama=$("nama").value.trim();S.kelas=$("kelas").value.trim();
+  if(!S.nama||!S.kelas){alert("Isi nama dan kelas dulu ya.");return}
+  $("who").textContent=S.nama+" · "+S.kelas;
+  show("vLogin",false);show("vExam",true);
+  S.on=true;S.lock=Date.now()+1500;
+  try{var e=document.documentElement;(e.requestFullscreen||e.webkitRequestFullscreen).call(e)}catch(x){}
+  render();tick();
+  S.t=setInterval(function(){S.left--;tick();if(S.left<=0)finish("Waktu habis.")},1000);
+}
+function finish(msg){
+  if(!S.on)return;S.on=false;clearInterval(S.t);
+  var b=0;SOAL.forEach(function(s,k){if(S.ans[k]===s.a)b++});
+  show("vExam",false);show("ovW",false);show("vDone",true);
+  $("dn").textContent=S.nama+" · "+S.kelas;
+  $("sc").textContent=Math.round(b/SOAL.length*100);
+  $("sd").textContent=(msg||"")+" Benar "+b+" dari "+SOAL.length+". Pelanggaran: "+S.vio+".";
+  try{if(document.fullscreenElement)document.exitFullscreen()}catch(x){}
+}
+function violation(why){
+  if(!S.on||Date.now()<S.lock||!$("ovB").classList.contains("hide"))return;
+  S.lock=Date.now()+800;S.vio++;sv("ujian_vio",S.vio);
+  $("vio").textContent="Pelanggaran: "+S.vio+"/"+MAX;
+  if(S.vio>MAX-0&&S.vio>=MAX){block();return}
+  $("wT").textContent="Peringatan "+S.vio+" dari "+MAX;
+  $("wP").textContent="Terdeteksi: "+why+". Jika sampai "+MAX+" kali, akun kamu diblokir.";
+  show("ovW",true);
+}
+function block(){S.on=false;clearInterval(S.t);sv("ujian_block","1");show("ovW",false);show("ovB",true)}
+$("buka").onclick=function(){
+  if($("kode").value.trim().toUpperCase()==="PENGAWAS"){
+    sv("ujian_block","");sv("ujian_vio",0);S.vio=MAX-1;$("vio").textContent="Pelanggaran: "+S.vio+"/"+MAX;
+    show("ovB",false);S.on=true;S.lock=Date.now()+1500;
+    S.t=setInterval(function(){S.left--;tick();if(S.left<=0)finish("Waktu habis.")},1000);
+  }else alert("Kode salah.");
+};
+$("wOk").onclick=function(){show("ovW",false);S.lock=Date.now()+1500;try{var e=document.documentElement;(e.requestFullscreen||e.webkitRequestFullscreen).call(e)}catch(x){}};
+$("mulai").onclick=start;
+$("prev").onclick=function(){if(S.i>0){S.i--;render()}};
+$("next").onclick=function(){
+  if(S.i<SOAL.length-1){S.i++;render();window.scrollTo(0,0)}
+  else if(confirm("Kumpulkan jawaban sekarang?"))finish("");
+};
+/* deteksi keluar halaman */
+document.addEventListener("visibilitychange",function(){if(document.hidden)violation("pindah tab / aplikasi lain")});
+window.addEventListener("blur",function(){violation("jendela ujian tidak aktif")});
+document.addEventListener("fullscreenchange",function(){if(S.on&&!document.fullscreenElement&&Date.now()>S.lock)violation("keluar dari layar penuh")});
+/* batasi copy / klik kanan */
+["contextmenu","copy","cut","paste","dragstart"].forEach(function(ev){document.addEventListener(ev,function(e){if(S.on&&e.target.tagName!=="INPUT")e.preventDefault()})});
+window.addEventListener("beforeunload",function(e){if(S.on){e.preventDefault();e.returnValue=""}});
+/* cek blokir tersimpan */
+if(ld("ujian_block")==="1"){S.vio=MAX;show("vLogin",false);show("ovB",true)}
+</script>
+</body>
+</html>
